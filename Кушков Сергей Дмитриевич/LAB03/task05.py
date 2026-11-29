@@ -1,4 +1,4 @@
-#usr/bin/venv python3
+#!/usr/bin/venv python3
 
 DEFAULT_REPEAT_COUNTER = 5
 
