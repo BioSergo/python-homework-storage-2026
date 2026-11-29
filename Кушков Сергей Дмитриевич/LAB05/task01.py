@@ -6,8 +6,6 @@ MAX_AGE_VALUE = 120
 MIN_AGE_VALUE = 0
 
 if __name__ == '__main__':
-    ...
-    #age_var=your_age(121)
     parser = argparse.ArgumentParser(
         prog='Greetings',
         description='Greets beloved users <3!',
@@ -20,17 +18,17 @@ if __name__ == '__main__':
     parser.add_argument('-g','--greet_you', help='Флаг приветствия', action='store_true')
     args = parser.parse_args()
 
-    if args.age is not None:
-        if MAX_AGE_VALUE < args.age or MIN_AGE_VALUE >  args.age:
+    if args.age:
+        if not (MIN_AGE_VALUE < args.age < MAX_AGE_VALUE):
             parser.error(
                 message=f"Возраст вне диапазона! Должен быть между {MIN_AGE_VALUE} и {MAX_AGE_VALUE}"
             )
 
-    if args.greet_you and args.age is not None:
+    if args.greet_you and args.age:
         print(f'Уважаемый(-ая), {args.greet_name} вам {args.age}')
     elif args.greet_you:
         print(f'Уважаемый(-ая) {args.greet_name}')
-    elif args.age is not None:
+    elif args.age:
         print(f"{args.greet_name} вам {args.age}")
     else:
         print(f'{args.greet_name}')

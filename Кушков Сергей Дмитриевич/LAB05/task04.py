@@ -2,6 +2,9 @@
 
 import argparse
 
+INTERRUPTED_ERROR = 2
+MAX_SPLIT = 1
+
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(
@@ -28,33 +31,32 @@ if __name__ == "__main__":
             text = f.read()
     except FileNotFoundError:
         print(f"Ошибка: входной файл '{args.input}' не найден!")
-        exit(2)
+        exit(INTERRUPTED_ERROR)
 
     if not args.force:
         try:
             with open(args.output, "r", encoding="utf-8") as f:
                 pass
             print(
-                f"Ошибка: файл '{args.output}' уже существует. Используйте флаг -f или --force для перезаписи."
+                f"Ошибка: файл '{args.output}' уже существует. "
+                f"Используйте флаг -f или --force для перезаписи."
             )
-            exit(2)
+            exit(INTERRUPTED_ERROR)
         except FileNotFoundError:
             pass
 
     replace_count = 0
-    if args.replace is not None:
+    if args.replace:
         if "=" not in args.replace:
             print("Ошибка: аргумент --replace должен быть в формате OLD=NEW")
-            exit(1)
+            exit(INTERRUPTED_ERROR)
 
-        parts = args.replace.split("=", 1)
-        old_str = parts[0]
-        new_str = parts[1]
+        old_str, new_str= args.replace.split("=", MAX_SPLIT)
 
         replace_count = text.count(old_str)
         text = text.replace(old_str, new_str)
 
-    if args.append_footer is not None:
+    if args.append_footer:
         if len(text) > 0 and not text.endswith("\n"):
             text = text + "\n"
         text = text + args.append_footer
@@ -62,7 +64,7 @@ if __name__ == "__main__":
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(text)
 
-    print(f"Готово! Выполнено замен: {replace_count}")
+    print(f"Выполнено замен: {replace_count}")
 
 
 

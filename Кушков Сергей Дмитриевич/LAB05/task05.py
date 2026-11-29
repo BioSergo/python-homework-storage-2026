@@ -10,6 +10,8 @@ SPECIALS = "!@#$%^&*()_+-=[]{}|;:,.<>?"
 MIN_PASSWORD_LENGTH = 8
 MAX_PASSWORD_LENGTH = 64
 MIN_PASSWORD_VALUE = 1
+DEFAULT_PASSWORD_LENGTH = 12
+INTERRUPTED_ERROR = 2
 
 
 if __name__ == "__main__":
@@ -17,10 +19,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog="Парольчики",
                                      description="Генератор случайных паролей.")
 
-    parser.add_argument("-l", "--length", type=int, default=12,
+    parser.add_argument("-l", "--length", type=int, default=DEFAULT_PASSWORD_LENGTH,
         help="Длина пароля",
     )
-    parser.add_argument("-c", "--count", type=int, default=1,
+    parser.add_argument("-c", "--count", type=int, default=MIN_PASSWORD_VALUE,
         help="Количество паролей",
     )
     parser.add_argument("--no-digits", action="store_true",
@@ -34,14 +36,13 @@ if __name__ == "__main__":
     )
 
     args = parser.parse_args()
-
-    if args.length < MIN_PASSWORD_LENGTH or args.length > MAX_PASSWORD_LENGTH:
+    if not (MAX_PASSWORD_LENGTH > args.length > MIN_PASSWORD_LENGTH):
         print("Ошибка: длина пароля должна быть в диапазоне от 8 до 64 символов!")
-        exit(2)
+        exit(INTERRUPTED_ERROR)
 
     if args.count < MIN_PASSWORD_VALUE:
         print("Ошибка: количество паролей должно быть больше 0!")
-        exit(2)
+        exit(INTERRUPTED_ERROR)
 
     alphabet = LETTERS
 
@@ -53,7 +54,7 @@ if __name__ == "__main__":
 
     if len(alphabet) == 0:
         print("Ошибка: не осталось ни одного символа для генерации пароля!")
-        exit(2)
+        exit(INTERRUPTED_ERROR)
 
     passwords = []
     for i in range(args.count):

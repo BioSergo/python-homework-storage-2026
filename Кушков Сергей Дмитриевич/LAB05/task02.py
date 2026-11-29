@@ -2,10 +2,13 @@
 
 import argparse
 
-const = 'div'
-OPERATIONS = ('mul', 'sub', 'div', 'add')
+OPERATION_MUL = 'mul'
+OPERATION_SUB = 'sub'
+OPERATION_DIV = 'div'
+OPERATION_ADD = 'add'
 MAX_VAR_NUMBER = 1
 BASE_ACCURACY = 2
+INTERRUPTED_ERROR = 2
 
 def pseudo_calc(option, val_x, val_y):
     """
@@ -18,20 +21,19 @@ def pseudo_calc(option, val_x, val_y):
     """
     oper_result = 0
 
-    try:
-        if option == 'div':
-            oper_result = val_x/val_y
-        return oper_result
-    except ZeroDivisionError as err:
-        print(f'{err}: НЕЛЬЗЯ ДЕЛИТЬ НА НОЛЬ!!!')
-
-    oper_result = 0
-    if option == 'mul':
-        oper_result = val_x*val_y
-    elif option == 'add':
-        oper_result = val_x+val_y
-    elif option == 'sub':
-        oper_result = val_x-val_y
+    match option:
+        case 'mul':
+            oper_result = val_x * val_y
+        case 'sub':
+            oper_result = val_x - val_y
+        case 'add':
+            oper_result = val_x-val_y
+        case 'div':
+            try:
+                oper_result = val_x / val_y
+            except ZeroDivisionError as err:
+                print(f'{err}: НЕЛЬЗЯ ДЕЛИТЬ НА НОЛЬ!!!')
+                exit(INTERRUPTED_ERROR)
 
     return oper_result
 
@@ -42,8 +44,9 @@ if __name__ == "__main__":
 
     parser.add_argument('x', type=float, help='first number')
     parser.add_argument('y', type=float, help='second number')
-    parser.add_argument('-op','--operation', default=None, type=str, choices=OPERATIONS,
-                        help='Доступные операции выбор' )
+    parser.add_argument('-op','--operation', default=None, type=str,
+                        choices=[OPERATION_ADD, OPERATION_DIV, OPERATION_MUL, OPERATION_SUB],
+                        help='Доступные операции выбор')
     parser.add_argument('-fn','--filename', type=str, nargs=MAX_VAR_NUMBER,
                         help='Имя файла для сохранения результата')
     parser.add_argument('-prs','--precision', type=int, default=BASE_ACCURACY,

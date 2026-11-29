@@ -22,7 +22,7 @@ if __name__ == "__main__":
             message="Ошибка не передали ни одной строки для обработки"
         )
 
-    if args.sort not in ["asc", "desc", None]:
+    if args.sort not in ["asc", "desc", "none"]:
         parser.error(
             message=f"Неверное значение для --sort: "
                     f"'{args.sort}'. Используйте asc, desc или none."
@@ -45,6 +45,7 @@ if __name__ == "__main__":
 
     if args.sort == 'asc':
         result.sort()
+
     elif args.sort == 'desc':
         result.sort(reverse=True)
 
