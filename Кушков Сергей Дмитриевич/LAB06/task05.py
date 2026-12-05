@@ -55,7 +55,7 @@ if __name__ == "__main__":
     parser.add_argument("-out", "--output_file", type=str,
                         help="Выходной файл")
     parser.add_argument("modes", nargs="+",
-                        choices=POSSIBLE_CHOICES,
+                        choices=PATTERN_CHOICES,
                         help="Что хотите найти: digits, phones, domains, urls")
 
     args = parser.parse_args()
