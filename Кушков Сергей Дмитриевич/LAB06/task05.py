@@ -5,7 +5,7 @@ import argparse
 
 INTERRUPTED_ERROR = 2
 NEXT_STR = "\n"
-POSSIBLE_CHOICES = ("digits", "phones", "domains", "urls")
+PATTERN_CHOICES = ("digits", "phones", "domains", "urls")
 
 PATTERNS = {
     "digits": r"\d+(?:[.,]\d+)?",
