@@ -7,22 +7,17 @@ INTERRUPTED_ERROR = 2
 
 def find_this(input_file, pattern_var):
     """
-    Читает файл и находит совпадения по переданному пааттерну.
+     Находит совпадения по переданному паттерну.
 
-    :param input_file: Название файла
+    :param input_file: Содержимое файла
     :param pattern_var: Паттерн
     :return: Список совпадений
     """
-    pattern = fr"\b{pattern_var}\b"
+    pattern = fr"{pattern_var}"
+    p = re.compile(pattern)
+    search_val = p.findall(input_file)
 
-    with open(input_file, "r", encoding="utf-8") as file:
-
-        search_pattern = file.read()
-
-        p = re.compile(pattern)
-        search_val = p.findall(search_pattern)
-
-        return search_val
+    return search_val
 
 if __name__ == "__main__":
 
@@ -42,21 +37,22 @@ if __name__ == "__main__":
     user_pattern = args.repattern
 
     try:
-        with open(file_val, "r", encoding="utf-8") as f:
-            pass
-    except FileNotFoundError as err:
-        print(f"{err}: Такого файла не существует!")
-        exit(INTERRUPTED_ERROR)
-
-    try:
         check_pattern = fr"\b{re.escape(user_pattern)}"
         pattern_comp = re.compile(check_pattern)
+
     except re.PatternError:
         print(f"Ваш синтаксис паттерна неправильный, перепроверьте!")
         exit(INTERRUPTED_ERROR)
 
-    result = find_this(file_val, user_pattern)
-    res_len = len(result)
+    try:
+        with open(file_val, "r", encoding="utf-8") as f:
+            file_content = f.read()
+            result = find_this(file_content, user_pattern)
+            res_len = len(result)
+
+    except FileNotFoundError as err:
+        print(f"{err}: Такого файла не существует!")
+        exit(INTERRUPTED_ERROR)
 
     if args.output_file:
         with open(args.output_file, "a", encoding="utf-8") as f:

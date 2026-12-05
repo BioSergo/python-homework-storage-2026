@@ -3,35 +3,31 @@
 import re
 import argparse
 
-ISO_8601_DATE_FORMAT = r'\b\d{4}\b-\b\d{2}\b-\b[0-9]{2}\b'
+ISO_8601_DATE_FORMAT = r'\d{4}-\d{2}-[0-9]{2}'
 INTERRUPTED_ERROR = 2
 
 def find_this(input_file, date):
     """
     Функция, которая читает файл и находит строки содержащие нужную дату.
 
-    :param input_file: Название файла/Путь к файлу
+    :param input_file: Список строк файла
     :param date: Искомая дата
     :return: Строки с совпадением
     """
-    date_to_find = fr"\b{date}\b"
+    date_to_find = fr"{date}\b"
     objects = []
 
-    with open(input_file, "r", encoding="utf-8") as file:
+    for val_str in input_file:
+        p = re.compile(date_to_find)
+        search_val = p.search(val_str)
 
-        search_date = file.readlines()
+        if search_val:
+            objects.append(val_str)
 
-        for val_str in search_date:
-            p = re.compile(date_to_find)
-            search_val = p.search(val_str)
-
-            if search_val:
-                objects.append(val_str)
-
-        return objects
+    return objects
 
 if __name__ == "__main__":
-    ...
+
     parser = argparse.ArgumentParser(prog="Поиск логов по дате",
                                      description="Программа для поиска совпадений")
 
@@ -47,14 +43,6 @@ if __name__ == "__main__":
     file_val = args.input_file
     find_date = args.date
 
-
-    try:
-        with open(file_val, "r", encoding="utf-8") as f:
-            pass
-    except FileNotFoundError as err:
-        print(f"{err}: Такого файла не существует!")
-        exit(INTERRUPTED_ERROR)
-
     try:
         if not re.fullmatch(ISO_8601_DATE_FORMAT, find_date):
             raise ValueError
@@ -62,8 +50,15 @@ if __name__ == "__main__":
         print(f"{err}: Дата не соответствует формату: YYYY-MM-DD")
         exit(INTERRUPTED_ERROR)
 
-    result = find_this(file_val, find_date)
-    res_len = len(result)
+    try:
+        with open(file_val, "r", encoding="utf-8") as f:
+            file_content = f.readlines()
+            result = find_this(file_content, find_date)
+            res_len = len(result)
+
+    except FileNotFoundError as err:
+        print(f"{err}: Такого файла не существует!")
+        exit(INTERRUPTED_ERROR)
 
     if args.output_file:
         with open(args.output_file, "a", encoding="utf-8") as f:
